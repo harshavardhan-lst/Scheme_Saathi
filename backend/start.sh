@@ -3,6 +3,7 @@ set -e
 
 echo "Running database initialization and seeding..."
 if [ -n "$DATABASE_URL" ]; then
+    alembic upgrade head
     python -m app.utils.seed
 else
     echo "Warning: DATABASE_URL not set. Skipping tables initialization."
