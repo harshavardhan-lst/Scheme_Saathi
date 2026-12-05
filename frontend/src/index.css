@@ -18,6 +18,16 @@
     min-height: 100vh;
   }
 
+  html:lang(hi),
+  html:lang(hi) body {
+    font-family: Inter, "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif;
+  }
+
+  html:lang(te),
+  html:lang(te) body {
+    font-family: Inter, "Noto Sans Telugu", "Nirmala UI", Gautami, sans-serif;
+  }
+
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
