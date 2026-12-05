@@ -30,5 +30,5 @@ def explain(
     db: Session = Depends(get_db),
 ):
     language = body.language or current_user.language_pref or "en"
-    result = eligibility_service.explain_scheme(db, body.scheme_id, language=language)
+    result = eligibility_service.explain_scheme(db, body.scheme_id, language=language, mode=body.mode)
     return result
