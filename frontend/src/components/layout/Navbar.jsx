@@ -6,14 +6,15 @@ import Logo from '../ui/Logo'
 import {
   LogOut, User, MessageSquare, Search, LayoutDashboard,
   Star, Bell, ChevronDown, Globe, Menu, X, Check, BellRing,
-  Compass, ClipboardList, HelpCircle, Clock
+  Compass, ClipboardList, HelpCircle, Clock, FileText
 } from 'lucide-react'
 import { getProfile } from '../../services/profile'
 import { getRecommendations } from '../../services/recommend'
+import { getAdminAccess } from '../../services/content'
 
 export default function Navbar() {
   const { isAuthenticated, logout, user } = useAuth()
-  const { language, changeLanguage, languages } = useLanguage()
+  const { language, changeLanguage, languages, t } = useLanguage()
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -23,6 +24,19 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const [notifications, setNotifications] = useState([])
+  const [isAdmin, setIsAdmin] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    if (!isAuthenticated) {
+      setIsAdmin(false)
+      return () => { active = false }
+    }
+    getAdminAccess()
+      .then((response) => { if (active) setIsAdmin(response.data.is_admin) })
+      .catch(() => { if (active) setIsAdmin(false) })
+    return () => { active = false }
+  }, [isAuthenticated])
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -167,17 +181,18 @@ export default function Navbar() {
   const handleMarkAllRead = () => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
 
   const authNavItems = [
-    { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-    { label: 'Find Schemes', path: '/search', icon: Compass },
-    { label: 'AI Assistant', path: '/chat', icon: MessageSquare },
-    { label: 'Saved Schemes', path: '/recommendations', icon: Star },
+    { label: t('nav.dashboard'), path: '/dashboard', icon: LayoutDashboard },
+    { label: t('nav.search'), path: '/search', icon: Compass },
+    { label: t('nav.assistant'), path: '/chat', icon: MessageSquare },
+    { label: t('nav.saved'), path: '/recommendations', icon: Star },
     { label: 'Track Applications', path: '/dashboard', icon: ClipboardList },
-    { label: 'Help', path: '/chat', icon: HelpCircle },
+    { label: t('nav.help'), path: '/chat', icon: HelpCircle },
   ]
+  if (isAdmin) authNavItems.push({ label: t('admin.title'), path: '/admin/documents', icon: FileText })
 
   const publicNavItems = [
-    { label: 'Find Schemes', path: '/search', icon: Compass },
-    { label: 'Help', path: '/chat', icon: HelpCircle },
+    { label: t('nav.search'), path: '/search', icon: Compass },
+    { label: t('nav.help'), path: '/chat', icon: HelpCircle },
   ]
 
   const navItems = isAuthenticated ? authNavItems : publicNavItems
