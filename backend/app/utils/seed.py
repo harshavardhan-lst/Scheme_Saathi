@@ -48,6 +48,12 @@ def seed():
                     application_link=item.get("application_link"),
                     state=item.get("state", "Central"),
                     deadline=item.get("deadline"),
+                    source_title=item.get("source_title"),
+                    issuing_authority=item.get("issuing_authority"),
+                    source_url=item.get("source_url"),
+                    publication_date=item.get("publication_date"),
+                    source_language=item.get("source_language"),
+                    source_verified=bool(item.get("source_verified", False)),
                     eligibility=item["eligibility"],
                 )
                 db.add(scheme)

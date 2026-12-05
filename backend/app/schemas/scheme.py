@@ -12,6 +12,12 @@ class SchemeResponse(BaseModel):
     application_link: Optional[str]
     state: str
     deadline: Optional[date]
+    source_title: Optional[str] = None
+    issuing_authority: Optional[str] = None
+    source_url: Optional[str] = None
+    publication_date: Optional[date] = None
+    source_language: Optional[str] = None
+    source_verified: bool = False
     eligibility: dict[str, Any]
     simplified_cache: Optional[dict[str, Any]] = None
 
