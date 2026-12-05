@@ -1,4 +1,4 @@
-from typing import Optional, Literal
+from typing import Optional
 from pydantic import BaseModel, field_validator
 
 GENDERS = ["Male", "Female", "Other", "Prefer not to say"]
@@ -22,9 +22,13 @@ class ProfileUpdate(BaseModel):
     income: Optional[int] = None
     occupation: Optional[str] = None
     state: Optional[str] = None
+    district: Optional[str] = None
     category: Optional[str] = None
     disability: Optional[bool] = None
     disability_type: Optional[str] = None
+    family_size: Optional[int] = None
+    dependents_count: Optional[int] = None
+    household_type: Optional[str] = None
     language_pref: Optional[str] = None
 
     @field_validator("age")
@@ -39,6 +43,13 @@ class ProfileUpdate(BaseModel):
     def validate_income(cls, v):
         if v is not None and v < 0:
             raise ValueError("Income must be non-negative")
+        return v
+
+    @field_validator("family_size", "dependents_count")
+    @classmethod
+    def validate_family_counts(cls, v):
+        if v is not None and not 0 <= v <= 50:
+            raise ValueError("Family counts must be between 0 and 50")
         return v
 
     @field_validator("gender")
@@ -79,9 +90,13 @@ class ProfileResponse(BaseModel):
     income: Optional[int]
     occupation: Optional[str]
     state: Optional[str]
+    district: Optional[str]
     category: Optional[str]
     disability: Optional[bool]
     disability_type: Optional[str]
+    family_size: Optional[int]
+    dependents_count: Optional[int]
+    household_type: Optional[str]
     language_pref: str
 
     class Config:
