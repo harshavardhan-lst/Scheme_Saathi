@@ -7,8 +7,8 @@
   "nav.register": "साइन अप",
   "nav.logout": "लॉगआउट",
   "nav.profile": "प्रोफ़ाइल",
-  "home.hero.title": "अपनी पात्र हर सरकारी योजना खोजें",
-  "home.hero.subtitle": "SchemeSathi AI आपकी प्रोफ़ाइल से केंद्र और राज्य सरकार की योजनाएं मिलाता है।",
+  "home.hero.title": "योजनाओं, सूचनाओं और अपने अधिकारों को समझें",
+  "home.hero.subtitle": "सरकारी जानकारी को सरल भाषा में, स्रोत दस्तावेज़ों के आधार पर समझें।",
   "home.hero.cta": "शुरू करें",
   "home.hero.browse": "योजनाएं देखें",
   "recommend.title": "आपकी अनुशंसित योजनाएं",
@@ -18,5 +18,62 @@
   "profile.save": "प्रोफ़ाइल सेव करें",
   "search.title": "योजनाएं खोजें",
   "search.placeholder": "जैसे किसान, छात्रवृत्ति, आवास…",
-  "checklist.title": "दस्तावेज़ चेकलिस्ट"
+  "checklist.title": "दस्तावेज़ चेकलिस्ट",
+  "common.disclaimer": "यह जानकारी संकेतात्मक है, कानूनी राय या पात्रता का अंतिम निर्णय नहीं। मौजूदा शर्तें आधिकारिक पोर्टल पर जांचें।",
+  "source.verified": "सत्यापित आधिकारिक स्रोत",
+  "source.unverified": "असत्यापित जानकारी",
+  "source.authority": "जारी करने वाला विभाग",
+  "source.published": "प्रकाशित",
+  "source.open": "स्रोत खोलें",
+  "source.none": "इस उत्तर के लिए कोई संबंधित स्रोत नहीं मिला।",
+  "home.notices": "हाल की सरकारी सूचनाएं",
+  "home.rights": "अधिकार और नीति मार्गदर्शिकाएं",
+  "home.eligibility": "पात्रता जांचें",
+  "home.documents": "दस्तावेज़ सूची",
+  "search.occupation": "व्यवसाय",
+  "search.notices": "सूचनाएं और मार्गदर्शिकाएं",
+  "search.ask": "सहायक से पूछें",
+  "chat.concise": "संक्षिप्त उत्तर",
+  "chat.detailed": "विस्तृत उत्तर",
+  "chat.speak": "जोर से सुनें",
+  "chat.stop": "बोलना रोकें",
+  "chat.mic": "आवाज़ से पूछें",
+  "chat.micUnavailable": "इस ब्राउज़र में आवाज़ इनपुट उपलब्ध नहीं है।",
+  "chat.retry": "फिर कोशिश करें",
+  "chat.noSources": "इस उत्तर के लिए कोई स्रोत दस्तावेज़ नहीं मिला।",
+  "profile.district": "ज़िला",
+  "profile.familySize": "परिवार के सदस्य",
+  "profile.dependents": "आश्रितों की संख्या",
+  "profile.householdType": "परिवार का प्रकार",
+  "admin.title": "आधिकारिक दस्तावेज़ जोड़ें",
+  "admin.description": "PDF या UTF-8 टेक्स्ट फ़ाइल अपलोड करें। आधिकारिक स्रोत के रूप में चिह्नित करने से पहले विवरण जांचें।",
+  "admin.verify": "मैंने आधिकारिक स्रोत पर इन विवरणों की पुष्टि की है",
+  "admin.upload": "अपलोड और इंडेक्स करें",
+  "admin.accessDenied": "इसके लिए व्यवस्थापक अनुमति आवश्यक है।",
+  "admin.notConfigured": "दस्तावेज़ प्रबंधन कॉन्फ़िगर नहीं है।"
+  ,"nav.assistant": "AI सहायक"
+  ,"nav.saved": "मेरे मिलान"
+  ,"nav.help": "सहायता"
+  ,"chat.pageTitle": "SchemeSathi डिजिटल सहायक"
+  ,"chat.pageSubtitle": "योजनाओं, सूचनाओं, अधिकारों और दस्तावेज़ों के बारे में पूछें।"
+  ,"chat.sourcesStatus": "स्रोत उनकी सत्यापन स्थिति के साथ दिखाए जाते हैं।"
+  ,"chat.emptyTitle": "आज हम आपकी कैसे मदद कर सकते हैं?"
+  ,"chat.emptyDescription": "पात्रता, दस्तावेज़, आवेदन प्रक्रिया या अपने अधिकारों के बारे में पूछें।"
+  ,"chat.suggested": "सुझाए गए प्रश्न"
+  ,"search.description": "योजनाएं, सूचनाएं, नीतियां और अधिकार संबंधी जानकारी खोजें।"
+  ,"search.filterTitle": "जानकारी फ़िल्टर करें"
+  ,"search.state": "राज्य"
+  ,"search.category": "श्रेणी"
+  ,"search.anyState": "सभी राज्य"
+  ,"search.anyCategory": "सभी श्रेणियां"
+  ,"source.explain": "समझाएं"
+  ,"profile.state": "निवास का राज्य"
+  ,"profile.gender": "लिंग"
+  ,"profile.income": "वार्षिक घरेलू आय (₹)"
+  ,"profile.occupation": "व्यवसाय"
+  ,"profile.category": "सामाजिक श्रेणी"
+  ,"eligibility.status.eligible": "पात्र"
+  ,"eligibility.status.possibly_eligible": "संभवतः पात्र"
+  ,"eligibility.status.not_eligible": "पात्र नहीं"
+  ,"profile.language": "पसंदीदा भाषा"
 }

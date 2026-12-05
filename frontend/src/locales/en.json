@@ -7,8 +7,8 @@
   "nav.register": "Sign Up",
   "nav.logout": "Logout",
   "nav.profile": "Profile",
-  "home.hero.title": "Find Every Government Scheme You're Entitled To",
-  "home.hero.subtitle": "SchemeSathi AI matches your profile to Central & State welfare schemes — in plain language, in your language.",
+  "home.hero.title": "Understand schemes, notices, and your rights",
+  "home.hero.subtitle": "Government information in plain language, grounded in source documents.",
   "home.hero.cta": "Get Started Free",
   "home.hero.browse": "Browse Schemes",
   "recommend.title": "Your Recommended Schemes",
@@ -18,5 +18,62 @@
   "profile.save": "Save Profile",
   "search.title": "Search Schemes",
   "search.placeholder": "e.g. farmer, scholarship, housing…",
-  "checklist.title": "Document Checklist"
+  "checklist.title": "Document Checklist",
+  "common.disclaimer": "Information is indicative, not a legal opinion or eligibility decision. Confirm current requirements on the official portal.",
+  "source.verified": "Verified official source",
+  "source.unverified": "Unverified information",
+  "source.authority": "Issuing authority",
+  "source.published": "Published",
+  "source.open": "Open source",
+  "source.none": "No matching sources were found.",
+  "home.notices": "Recent government notices",
+  "home.rights": "Rights and policy guides",
+  "home.eligibility": "Check eligibility",
+  "home.documents": "Document checklist",
+  "search.occupation": "Occupation",
+  "search.notices": "Notices and guides",
+  "search.ask": "Ask the assistant",
+  "chat.concise": "Concise answer",
+  "chat.detailed": "Detailed answer",
+  "chat.speak": "Read aloud",
+  "chat.stop": "Stop speaking",
+  "chat.mic": "Start voice input",
+  "chat.micUnavailable": "Voice input is not supported in this browser.",
+  "chat.retry": "Retry",
+  "chat.noSources": "No source documents were found for this answer.",
+  "profile.district": "District",
+  "profile.familySize": "Household size",
+  "profile.dependents": "Number of dependents",
+  "profile.householdType": "Household type",
+  "admin.title": "Official document intake",
+  "admin.description": "Upload a PDF or UTF-8 text document. Verify source details before marking it official.",
+  "admin.verify": "I confirmed these details on the official source",
+  "admin.upload": "Upload and index",
+  "admin.accessDenied": "Administrator access is required.",
+  "admin.notConfigured": "Document administration is not configured."
+  ,"nav.assistant": "AI Assistant"
+  ,"nav.saved": "My Matches"
+  ,"nav.help": "Help"
+  ,"chat.pageTitle": "SchemeSathi Digital Assistant"
+  ,"chat.pageSubtitle": "Ask about schemes, notices, rights, and documents."
+  ,"chat.sourcesStatus": "Sources are shown with their verification status."
+  ,"chat.emptyTitle": "How can we help you today?"
+  ,"chat.emptyDescription": "Ask about eligibility, documents, application steps, or your rights."
+  ,"chat.suggested": "Suggested questions"
+  ,"search.description": "Search schemes, notices, policies, and rights information."
+  ,"search.filterTitle": "Filter information"
+  ,"search.state": "State"
+  ,"search.category": "Category"
+  ,"search.anyState": "All states"
+  ,"search.anyCategory": "All categories"
+  ,"source.explain": "Explain"
+  ,"profile.state": "State of residence"
+  ,"profile.gender": "Gender"
+  ,"profile.income": "Annual household income (₹)"
+  ,"profile.occupation": "Occupation"
+  ,"profile.category": "Social category"
+  ,"eligibility.status.eligible": "Eligible"
+  ,"eligibility.status.possibly_eligible": "Possibly eligible"
+  ,"eligibility.status.not_eligible": "Not eligible"
+  ,"profile.language": "Preferred language"
 }

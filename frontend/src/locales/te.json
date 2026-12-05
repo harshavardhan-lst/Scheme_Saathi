@@ -7,8 +7,8 @@
   "nav.register": "సైన్ అప్",
   "nav.logout": "లాగ్ అవుట్",
   "nav.profile": "ప్రొఫైల్",
-  "home.hero.title": "మీకు అర్హమైన ప్రతి ప్రభుత్వ పథకాన్ని కనుగొనండి",
-  "home.hero.subtitle": "SchemeSathi AI మీ ప్రొఫైల్‌తో కేంద్ర మరియు రాష్ట్ర పథకాలను సరిపోల్చుతుంది.",
+  "home.hero.title": "పథకాలు, ప్రకటనలు మరియు మీ హక్కులను అర్థం చేసుకోండి",
+  "home.hero.subtitle": "మూల పత్రాల ఆధారంగా ప్రభుత్వ సమాచారాన్ని సరళమైన భాషలో తెలుసుకోండి.",
   "home.hero.cta": "ప్రారంభించండి",
   "home.hero.browse": "పథకాలు చూడండి",
   "recommend.title": "మీకు సిఫారసు చేయబడిన పథకాలు",
@@ -18,5 +18,62 @@
   "profile.save": "ప్రొఫైల్ సేవ్ చేయండి",
   "search.title": "పథకాలు వెతకండి",
   "search.placeholder": "ఉదా. రైతు, స్కాలర్‌షిప్, గృహనిర్మాణం…",
-  "checklist.title": "పత్రాల చెక్‌లిస్ట్"
+  "checklist.title": "పత్రాల చెక్‌లిస్ట్",
+  "common.disclaimer": "ఈ సమాచారం సూచనాత్మకం మాత్రమే; ఇది న్యాయ సలహా లేదా తుది అర్హత నిర్ణయం కాదు. ప్రస్తుత నిబంధనలను అధికారిక పోర్టల్‌లో నిర్ధారించండి.",
+  "source.verified": "ధృవీకరించిన అధికారిక మూలం",
+  "source.unverified": "ధృవీకరించని సమాచారం",
+  "source.authority": "జారీ చేసిన శాఖ",
+  "source.published": "ప్రచురించిన తేదీ",
+  "source.open": "మూలాన్ని తెరవండి",
+  "source.none": "ఈ సమాధానానికి సరిపడే మూలాలు కనబడలేదు.",
+  "home.notices": "ఇటీవలి ప్రభుత్వ ప్రకటనలు",
+  "home.rights": "హక్కులు మరియు విధాన మార్గదర్శకాలు",
+  "home.eligibility": "అర్హతను తనిఖీ చేయండి",
+  "home.documents": "పత్రాల జాబితా",
+  "search.occupation": "వృత్తి",
+  "search.notices": "ప్రకటనలు మరియు మార్గదర్శకాలు",
+  "search.ask": "సహాయకుడిని అడగండి",
+  "chat.concise": "సంక్షిప్త సమాధానం",
+  "chat.detailed": "వివరణాత్మక సమాధానం",
+  "chat.speak": "చదివి వినిపించండి",
+  "chat.stop": "మాట్లాడటం ఆపండి",
+  "chat.mic": "వాయిస్ ఇన్‌పుట్ ప్రారంభించండి",
+  "chat.micUnavailable": "ఈ బ్రౌజర్‌లో వాయిస్ ఇన్‌పుట్‌కు మద్దతు లేదు.",
+  "chat.retry": "మళ్లీ ప్రయత్నించండి",
+  "chat.noSources": "ఈ సమాధానానికి మూల పత్రాలు కనబడలేదు.",
+  "profile.district": "జిల్లా",
+  "profile.familySize": "కుటుంబ సభ్యుల సంఖ్య",
+  "profile.dependents": "ఆధారపడిన వారి సంఖ్య",
+  "profile.householdType": "కుటుంబ రకం",
+  "admin.title": "అధికారిక పత్రాన్ని జోడించండి",
+  "admin.description": "PDF లేదా UTF-8 టెక్స్ట్ పత్రాన్ని అప్‌లోడ్ చేయండి. అధికారికంగా గుర్తించే ముందు మూల వివరాలను నిర్ధారించండి.",
+  "admin.verify": "అధికారిక మూలంలో ఈ వివరాలను నేను నిర్ధారించాను",
+  "admin.upload": "అప్‌లోడ్ చేసి సూచిక చేయండి",
+  "admin.accessDenied": "ఈ చర్యకు నిర్వాహక అనుమతి అవసరం.",
+  "admin.notConfigured": "పత్రాల నిర్వహణ ఇంకా కాన్ఫిగర్ కాలేదు."
+  ,"nav.assistant": "AI సహాయకుడు"
+  ,"nav.saved": "నా సరిపోలికలు"
+  ,"nav.help": "సహాయం"
+  ,"chat.pageTitle": "SchemeSathi డిజిటల్ సహాయకుడు"
+  ,"chat.pageSubtitle": "పథకాలు, ప్రకటనలు, హక్కులు మరియు పత్రాల గురించి అడగండి."
+  ,"chat.sourcesStatus": "మూలాలు వాటి ధృవీకరణ స్థితితో చూపబడతాయి."
+  ,"chat.emptyTitle": "ఈ రోజు మేము ఎలా సహాయం చేయగలం?"
+  ,"chat.emptyDescription": "అర్హత, పత్రాలు, దరఖాస్తు విధానం లేదా మీ హక్కుల గురించి అడగండి."
+  ,"chat.suggested": "సూచించిన ప్రశ్నలు"
+  ,"search.description": "పథకాలు, ప్రకటనలు, విధానాలు మరియు హక్కుల సమాచారాన్ని వెతకండి."
+  ,"search.filterTitle": "సమాచారాన్ని వడపోసండి"
+  ,"search.state": "రాష్ట్రం"
+  ,"search.category": "వర్గం"
+  ,"search.anyState": "అన్ని రాష్ట్రాలు"
+  ,"search.anyCategory": "అన్ని వర్గాలు"
+  ,"source.explain": "వివరించండి"
+  ,"profile.state": "నివాస రాష్ట్రం"
+  ,"profile.gender": "లింగం"
+  ,"profile.income": "వార్షిక కుటుంబ ఆదాయం (₹)"
+  ,"profile.occupation": "వృత్తి"
+  ,"profile.category": "సామాజిక వర్గం"
+  ,"eligibility.status.eligible": "అర్హులు"
+  ,"eligibility.status.possibly_eligible": "బహుశా అర్హులు"
+  ,"eligibility.status.not_eligible": "అర్హులు కాదు"
+  ,"profile.language": "ప్రాధాన్య భాష"
 }
