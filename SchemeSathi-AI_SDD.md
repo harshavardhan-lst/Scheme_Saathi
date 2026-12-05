@@ -64,30 +64,30 @@ The **primary user base** consists of individual citizens seeking welfare benefi
 The system follows a three-tier architecture with an explicit AI service layer sitting alongside, rather than inside, the core backend, so that AI provider changes do not require rewriting business logic.
 
 ```
-                        ┌─────────────────────┐
+                        ┌───────────────────────┐
                         │      Client Layer     │
                         │ React + Vite (SPA)    │
                         │ Tailwind CSS UI       │
                         └──────────┬────────────┘
                                    │ HTTPS / JSON (REST)
-                        ┌──────────▼────────────┐
+                        ┌──────────▼─────────────┐
                         │   FastAPI Backend      │
                         │  (Application Layer)   │
                         │  routes → services     │
                         └────┬────────────┬──────┘
                              │            │
-              ┌──────────────▼───┐   ┌────▼────────────────┐
+              ┌──────────────▼────┐   ┌────▼─────────────────┐
               │  Eligibility      │   │   AI Service Layer   │
               │  Engine (rule-    │   │  - Embedding search  │
               │  based, in-       │   │  - RAG orchestration │
               │  process)         │   │  - Gemini API client │
               └──────────┬────────┘   └────┬─────────────────┘
                          │                 │
-                ┌────────▼─────────────────▼────────┐
+                ┌────────▼─────────────────▼──────────┐
                 │        PostgreSQL Database          │
                 │  users | schemes | chat_history     │
                 │  | documents_status                 │
-                └──────────────────────────────────────┘
+                └─────────────────────────────────────┘
 ```
 
 Requests from the frontend always pass through the FastAPI routing layer, which authenticates the request, delegates to the appropriate service (eligibility, chat, scheme CRUD), and returns a normalized JSON response. The Eligibility Engine and AI Service Layer are implemented as independent Python service modules so that the deterministic rule-matching logic (Eligibility Engine) can be unit tested without any network calls, while the AI Service Layer isolates all external API dependency (Gemini) behind a single client abstraction.

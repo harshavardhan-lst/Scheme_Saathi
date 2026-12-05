@@ -87,10 +87,10 @@ pip install -r requirements.txt
 # Copy and configure environment
 cp .env.example .env
 
-# Run database migrations
+# Apply additive schema changes (including the pgvector extension and source tables)
 alembic upgrade head
 
-# Seed scheme data
+# Create core tables and seed scheme data
 python -m app.utils.seed
 
 # Start server
@@ -118,7 +118,10 @@ npm run dev
 DATABASE_URL=postgresql://...
 JWT_SECRET=your-secret-key
 GEMINI_API_KEY=your-gemini-api-key
+ADMIN_EMAILS=admin@example.com
 ```
+
+`ADMIN_EMAILS` is a comma-separated allowlist of registered account emails permitted to upload and verify government documents. Leave it unset to disable document administration.
 
 ### Frontend (`.env`)
 ```
