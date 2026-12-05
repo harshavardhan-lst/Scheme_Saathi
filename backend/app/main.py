@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
 
-from app.routes import auth, profile, schemes, recommend, chat, eligibility, documents, health
+from app.routes import auth, profile, schemes, recommend, chat, eligibility, documents, health, content
 from app.utils.exceptions import (
     ValidationError, NotFoundError, AuthError, AIServiceError,
     DuplicateError, IncompleteProfileError,
@@ -77,6 +77,7 @@ app.include_router(recommend.router)
 app.include_router(chat.router)
 app.include_router(eligibility.router)
 app.include_router(documents.router)
+app.include_router(content.router)
 
 
 @app.on_event("startup")
