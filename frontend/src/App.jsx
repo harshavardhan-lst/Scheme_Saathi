@@ -14,6 +14,7 @@ import ChatPage from './pages/ChatPage'
 import SearchPage from './pages/SearchPage'
 import DocumentChecklistPage from './pages/DocumentChecklistPage'
 import NotFoundPage from './pages/NotFoundPage'
+import AdminIngestionPage from './pages/AdminIngestionPage'
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated, loading } = useAuth()
@@ -39,6 +40,7 @@ function AppRoutes() {
         <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
         <Route path="/recommendations" element={<ProtectedRoute><RecommendationsPage /></ProtectedRoute>} />
         <Route path="/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
+        <Route path="/admin/documents" element={<ProtectedRoute><AdminIngestionPage /></ProtectedRoute>} />
         <Route path="/documents/:schemeId" element={<ProtectedRoute><DocumentChecklistPage /></ProtectedRoute>} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
