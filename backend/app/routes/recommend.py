@@ -18,10 +18,14 @@ def recommend(current_user: User = Depends(get_current_user), db: Session = Depe
             scheme_id=r.scheme_id,
             scheme_name=r.scheme_name,
             score=r.score,
+            status=r.status,
             explanation=r.explanation,
+            reasons=r.reasons,
+            missing_fields=r.missing_fields,
             deadline=r.deadline,
             state=r.state,
             benefits=r.benefits,
+            source=r.source,
         )
         for r in results
     ]
