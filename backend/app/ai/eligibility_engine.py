@@ -9,122 +9,184 @@ from dataclasses import dataclass
 
 logger = logging.getLogger(__name__)
 
+PROFILE_LABELS = {
+    "age": "age",
+    "income": "annual household income",
+    "occupation": "occupation",
+    "state": "state",
+    "district": "district",
+    "category": "social category",
+    "disability": "disability status",
+    "gender": "gender",
+    "family_size": "family size",
+    "dependents_count": "number of dependents",
+    "household_type": "household type",
+}
+
 
 @dataclass
 class EligibilityResult:
     scheme_id: str
     scheme_name: str
+    status: str
     eligible: bool
     score: float
     explanation: str
+    reasons: list[str]
+    missing_fields: list[str]
     deadline: Any
     state: str
     benefits: str
+    source: dict | None = None
 
 
 def evaluate_scheme(profile: dict, scheme_id: str, scheme_name: str,
-                    eligibility: dict, deadline, state: str, benefits: str) -> EligibilityResult | None:
+                    eligibility: dict, deadline, state: str, benefits: str,
+                    source: dict | None = None) -> EligibilityResult:
     """
-    Evaluate a single scheme's eligibility rules against a user profile.
-    Returns EligibilityResult if eligible, None if not.
-    Logs a warning and returns None if the eligibility JSON is malformed.
+    Evaluate supported objective rules. Missing facts yield "possibly_eligible";
+    a known rule failure yields "not_eligible".
     """
-    try:
-        matched_reasons = []
-        soft_bonuses = 0.0
+    rules = eligibility if isinstance(eligibility, dict) else {}
+    if not isinstance(eligibility, dict):
+        logger.warning("Eligibility rules for scheme '%s' are not an object", scheme_name)
 
-        # --- Mandatory criteria ---
+    reasons: list[str] = []
+    missing: set[str] = set()
+    failed: list[str] = []
+    known_rules = {
+        "min_age", "max_age", "max_income", "occupation", "states", "districts",
+        "category", "disability_required", "gender", "min_family_size",
+        "max_family_size", "min_dependents", "household_type",
+    }
+    if not rules:
+        missing.add("scheme eligibility conditions")
+    for unsupported in set(rules) - known_rules:
+        logger.warning("Unsupported eligibility rule '%s' for scheme '%s'", unsupported, scheme_name)
+        missing.add(f"scheme condition: {unsupported}")
+    if not isinstance(eligibility, dict):
+        missing.add("valid scheme eligibility conditions")
 
-        # Age check
-        min_age = eligibility.get("min_age")
-        max_age = eligibility.get("max_age")
-        user_age = profile.get("age")
-        if user_age is not None:
-            if min_age is not None and user_age < min_age:
-                return None
-            if max_age is not None and user_age > max_age:
-                return None
-            matched_reasons.append(f"age {user_age} within range")
-
-        # Income check
-        max_income = eligibility.get("max_income")
-        user_income = profile.get("income")
-        if max_income is not None and user_income is not None:
-            if user_income > max_income:
-                return None
-            matched_reasons.append(f"income ₹{user_income:,} within limit")
-            # Soft bonus: income significantly below threshold (>30% margin)
-            if user_income <= max_income * 0.7:
-                soft_bonuses += 0.1
-
-        # Occupation check
-        allowed_occupations = eligibility.get("occupation", [])
-        if allowed_occupations:
-            user_occ = (profile.get("occupation") or "").strip().lower()
-            allowed_lower = [o.lower() for o in allowed_occupations]
-            if user_occ not in allowed_lower:
-                return None
-            matched_reasons.append(f"occupation '{profile.get('occupation')}' matches")
-
-        # State check
-        allowed_states = eligibility.get("states", [])
-        user_state = profile.get("state")
-        if allowed_states:  # empty list = Central / all-state
-            if user_state not in allowed_states:
-                return None
-            matched_reasons.append(f"state '{user_state}' matches")
-            # Soft bonus: exact state match for state-level scheme
-            soft_bonuses += 0.1
+    def compare(field: str, predicate, success: str, failure: str) -> None:
+        value = profile.get(field)
+        if value is None or value == "":
+            missing.add(PROFILE_LABELS[field])
+        elif predicate(value):
+            reasons.append(success)
         else:
-            matched_reasons.append("Central scheme (all states)")
+            failed.append(failure)
 
-        # Category check
-        allowed_categories = eligibility.get("category", [])
-        user_category = profile.get("category")
-        if allowed_categories and user_category:
-            if user_category not in allowed_categories:
-                return None
-            matched_reasons.append(f"category '{user_category}' qualifies")
-
-        # Disability check
-        disability_required = eligibility.get("disability_required", False)
-        if disability_required:
-            if not profile.get("disability"):
-                return None
-            matched_reasons.append("disability status verified")
-
-        # Gender check (optional field in some schemes)
-        required_gender = eligibility.get("gender")
-        if required_gender:
-            if profile.get("gender") != required_gender:
-                return None
-            matched_reasons.append(f"gender '{required_gender}' matches")
-
-        # --- Score calculation ---
-        score = min(0.6 + soft_bonuses, 1.0)
-
-        explanation = "Matched because: " + ", ".join(matched_reasons) + "."
-        return EligibilityResult(
-            scheme_id=scheme_id,
-            scheme_name=scheme_name,
-            eligible=True,
-            score=round(score, 2),
-            explanation=explanation,
-            deadline=deadline,
-            state=state,
-            benefits=benefits,
+    min_age = rules.get("min_age")
+    max_age = rules.get("max_age")
+    if min_age is not None or max_age is not None:
+        min_age_label = min_age if min_age is not None else 0
+        max_age_label = max_age if max_age is not None else "no upper limit"
+        compare(
+            "age",
+            lambda value: (min_age is None or value >= min_age) and (max_age is None or value <= max_age),
+            f"Age meets the scheme range ({min_age_label}–{max_age_label} years).",
+            f"Age is outside the scheme range ({min_age_label}–{max_age_label} years).",
         )
 
-    except Exception as e:
-        logger.warning(f"Malformed eligibility JSON for scheme '{scheme_name}': {e}")
-        return None
+    max_income = rules.get("max_income")
+    if max_income is not None:
+        compare(
+            "income", lambda value: value <= max_income,
+            f"Income is within the stated limit of ₹{max_income:,}.",
+            f"Income exceeds the stated limit of ₹{max_income:,}.",
+        )
+
+    for rule_key, profile_key, label in (
+        ("occupation", "occupation", "occupation"),
+        ("states", "state", "state"),
+        ("districts", "district", "district"),
+        ("category", "category", "social category"),
+    ):
+        allowed = rules.get(rule_key) or []
+        if allowed:
+            allowed = allowed if isinstance(allowed, list) else [allowed]
+            compare(
+                profile_key,
+                lambda value, allowed=allowed: value.casefold() in {str(item).casefold() for item in allowed},
+                f"{label.capitalize()} matches the stated criteria.",
+                f"{label.capitalize()} does not match the stated criteria.",
+            )
+
+    required_gender = rules.get("gender")
+    if required_gender:
+        compare(
+            "gender",
+            lambda value: value.casefold() == str(required_gender).casefold(),
+            "Gender matches the stated criteria.",
+            "Gender does not match the stated criteria.",
+        )
+
+    if rules.get("disability_required") is True:
+        compare(
+            "disability",
+            bool,
+            "Disability status matches the stated criteria.",
+            "The scheme requires a disability status that is not present in the profile.",
+        )
+
+    for rule_key, profile_key, operator, label in (
+        ("min_family_size", "family_size", "min", "family size"),
+        ("max_family_size", "family_size", "max", "family size"),
+        ("min_dependents", "dependents_count", "min", "number of dependents"),
+    ):
+        threshold = rules.get(rule_key)
+        if threshold is not None:
+            predicate = (lambda value, threshold=threshold: value >= threshold) if operator == "min" else (lambda value, threshold=threshold: value <= threshold)
+            compare(
+                profile_key, predicate,
+                f"{label.capitalize()} meets the stated criteria.",
+                f"{label.capitalize()} does not meet the stated criteria.",
+            )
+
+    household_types = rules.get("household_type") or []
+    if household_types:
+        allowed = household_types if isinstance(household_types, list) else [household_types]
+        compare(
+            "household_type",
+            lambda value: value.casefold() in {str(item).casefold() for item in allowed},
+            "Household type matches the stated criteria.",
+            "Household type does not match the stated criteria.",
+        )
+
+    if not reasons and not failed and not missing:
+        missing.add("scheme eligibility conditions")
+
+    if failed:
+        status = "not_eligible"
+        explanation = "The available profile information does not meet one or more listed conditions."
+    elif missing:
+        status = "possibly_eligible"
+        explanation = "Eligibility is not yet clear. Add the missing profile details to check the listed conditions."
+    else:
+        status = "eligible"
+        explanation = "The available profile information matches the listed conditions."
+
+    return EligibilityResult(
+        scheme_id=scheme_id,
+        scheme_name=scheme_name,
+        status=status,
+        eligible=status == "eligible",
+        score=round(0.6 + min(len(reasons) * 0.03, 0.3), 2) if status == "eligible" else 0.0,
+        explanation=explanation,
+        reasons=reasons + failed,
+        missing_fields=sorted(missing),
+        deadline=deadline,
+        state=state,
+        benefits=benefits,
+        source=source,
+    )
 
 
 def evaluate(profile: dict, schemes: list) -> list[EligibilityResult]:
     """
     Evaluate all schemes against a user profile and return ranked eligible matches.
-    Schemes with malformed eligibility JSON are silently skipped.
-    Results sorted descending by score, ties broken by nearer deadline.
+    Returns eligible and possibly eligible matches; known failures are omitted.
+    Results sort eligible matches before possible matches.
     """
     results = []
     for scheme in schemes:
@@ -136,14 +198,24 @@ def evaluate(profile: dict, schemes: list) -> list[EligibilityResult]:
             deadline=scheme.deadline,
             state=scheme.state,
             benefits=scheme.benefits,
+            source={
+                "id": str(scheme.id),
+                "title": scheme.source_title or scheme.scheme_name,
+                "content_type": "scheme",
+                "issuing_authority": scheme.issuing_authority,
+                "url": scheme.source_url,
+                "publication_date": scheme.publication_date.isoformat() if scheme.publication_date else None,
+                "source_language": scheme.source_language,
+                "is_verified": bool(scheme.source_verified),
+            },
         )
-        if result:
+        if result.status != "not_eligible":
             results.append(result)
 
     # Sort: descending score, then nearer deadline (None = open-ended → rank lower)
     def sort_key(r: EligibilityResult):
         deadline_rank = r.deadline.toordinal() if r.deadline else 9999999
-        return (-r.score, deadline_rank)
+        return (r.status != "eligible", -r.score, deadline_rank)
 
     results.sort(key=sort_key)
     return results
