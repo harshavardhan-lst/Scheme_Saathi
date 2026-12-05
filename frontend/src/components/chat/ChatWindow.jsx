@@ -3,7 +3,7 @@ import ChatMessage from './ChatMessage'
 import Spinner from '../ui/Spinner'
 import Logo from '../ui/Logo'
 
-export default function ChatWindow({ messages, loading }) {
+export default function ChatWindow({ messages, loading, onRetry }) {
   const bottomRef = useRef(null)
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function ChatWindow({ messages, loading }) {
   return (
     <div className="flex-1 overflow-y-auto py-4 space-y-4">
       {messages.map((msg, i) => (
-        <ChatMessage key={i} message={msg} />
+        <ChatMessage key={msg.id || i} message={msg} onRetry={onRetry} />
       ))}
       {loading && (
         <div className="flex gap-3 items-start">
