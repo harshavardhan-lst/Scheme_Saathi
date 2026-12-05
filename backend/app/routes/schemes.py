@@ -15,11 +15,16 @@ router = APIRouter(prefix="/schemes", tags=["Schemes"])
 def list_schemes(
     q: Optional[str] = Query(None, description="Keyword search"),
     state: Optional[str] = Query(None, description="Filter by state"),
+    category: Optional[str] = Query(None, description="Filter by eligibility category"),
+    occupation: Optional[str] = Query(None, description="Filter by eligible occupation"),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
     db: Session = Depends(get_db),
 ):
-    schemes, total = scheme_service.list_schemes(db, q=q, state=state, page=page, page_size=page_size)
+    schemes, total = scheme_service.list_schemes(
+        db, q=q, state=state, category=category, occupation=occupation,
+        page=page, page_size=page_size,
+    )
     items = [
         {
             "id": str(s.id),
@@ -27,6 +32,12 @@ def list_schemes(
             "description": s.description,
             "state": s.state,
             "deadline": s.deadline,
+            "source_verified": s.source_verified,
+            "source_title": s.source_title,
+            "issuing_authority": s.issuing_authority,
+            "source_url": s.source_url,
+            "publication_date": s.publication_date,
+            "source_language": s.source_language,
         }
         for s in schemes
     ]

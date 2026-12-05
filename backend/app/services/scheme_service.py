@@ -1,5 +1,6 @@
 import logging
 from sqlalchemy.orm import Session
+from sqlalchemy import or_
 from app.models.scheme import Scheme
 from app.utils.exceptions import NotFoundError
 
@@ -7,15 +8,32 @@ logger = logging.getLogger(__name__)
 
 
 def list_schemes(db: Session, q: str | None = None, state: str | None = None,
+                 category: str | None = None, occupation: str | None = None,
                  page: int = 1, page_size: int = 20) -> tuple[list[Scheme], int]:
     """Return paginated scheme list with optional keyword and state filters."""
     query = db.query(Scheme)
     if q:
         query = query.filter(
-            Scheme.scheme_name.ilike(f"%{q}%") | Scheme.description.ilike(f"%{q}%")
+            Scheme.scheme_name.ilike(f"%{q}%")
+            | Scheme.description.ilike(f"%{q}%")
+            | Scheme.benefits.ilike(f"%{q}%")
         )
     if state:
         query = query.filter((Scheme.state == state) | (Scheme.state == "Central"))
+    if category:
+        query = query.filter(
+            or_(
+                Scheme.eligibility["category"].contains([category]),
+                Scheme.eligibility["category"] == [],
+            )
+        )
+    if occupation:
+        query = query.filter(
+            or_(
+                Scheme.eligibility["occupation"].contains([occupation]),
+                Scheme.eligibility["occupation"] == [],
+            )
+        )
 
     total = query.count()
     schemes = query.offset((page - 1) * page_size).limit(page_size).all()
