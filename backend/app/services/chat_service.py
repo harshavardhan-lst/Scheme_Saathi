@@ -7,11 +7,17 @@ from app.ai.rag_pipeline import run_rag
 logger = logging.getLogger(__name__)
 
 
-def handle_chat(db: Session, user: User, message: str) -> tuple[str, list[str]]:
+def handle_chat(
+    db: Session,
+    user: User,
+    message: str,
+    language: str | None = None,
+    mode: str = "concise",
+) -> tuple[str, list[str], list[dict]]:
     """
     Orchestrate a chat turn: run RAG, persist the exchange, return answer + scheme refs.
     """
-    answer, scheme_refs = run_rag(db, user, message)
+    answer, scheme_refs, source_refs = run_rag(db, user, message, language=language, mode=mode)
 
     # Persist chat turn
     chat_entry = ChatHistory(
@@ -19,12 +25,13 @@ def handle_chat(db: Session, user: User, message: str) -> tuple[str, list[str]]:
         question=message,
         answer=answer,
         scheme_refs=[str(sid) for sid in scheme_refs] if scheme_refs else None,
+        source_refs=source_refs,
     )
     db.add(chat_entry)
     db.commit()
     logger.info(f"Chat turn saved for user {user.id}")
 
-    return answer, scheme_refs
+    return answer, scheme_refs, source_refs
 
 
 def get_chat_history(db: Session, user_id: str) -> list[ChatHistory]:

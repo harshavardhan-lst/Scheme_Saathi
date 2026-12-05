@@ -16,9 +16,33 @@ def chat(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    answer, scheme_refs = chat_service.handle_chat(db, current_user, body.message)
+    answer, scheme_refs, sources = chat_service.handle_chat(
+        db, current_user, body.message, language=body.language, mode=body.mode
+    )
     return ChatResponse(
         answer=answer,
         scheme_refs=[str(sid) for sid in scheme_refs],
-        language=current_user.language_pref or "en",
+        sources=sources,
+        language=body.language or current_user.language_pref or "en",
+        disclaimer="This information is indicative. Confirm eligibility and legal information on the official portal.",
     )
+
+
+@router.get("/history")
+def chat_history(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    history = chat_service.get_chat_history(db, str(current_user.id))
+    return [
+        {
+            "id": str(item.id),
+            "question": item.question,
+            "answer": item.answer,
+            "scheme_refs": [str(ref) for ref in (item.scheme_refs or [])],
+            "sources": item.source_refs or [],
+            "timestamp": item.timestamp,
+            "language": current_user.language_pref or "en",
+        }
+        for item in history
+    ]
