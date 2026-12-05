@@ -18,7 +18,7 @@ export default function ProfilePage() {
   useEffect(() => {
     getProfile()
       .then((res) => setProfile(res.data))
-      .catch(() => {})
+      .catch((err) => setError(err.message || 'Failed to load profile'))
       .finally(() => setFetchLoading(false))
   }, [])
 

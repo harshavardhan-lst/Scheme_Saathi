@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { INDIAN_STATES, CATEGORIES, GENDERS, OCCUPATIONS } from '../../constants/profileOptions'
+import { useLanguage } from '../../context/LanguageContext'
 import ErrorBanner from '../ui/ErrorBanner'
 import Spinner from '../ui/Spinner'
 
 export default function ProfileForm({ initialValues = {}, onSubmit, loading, error }) {
+  const { t } = useLanguage()
   const [form, setForm] = useState({
     name: '',
     age: '',
@@ -11,9 +13,13 @@ export default function ProfileForm({ initialValues = {}, onSubmit, loading, err
     income: '',
     occupation: '',
     state: '',
+    district: '',
     category: '',
     disability: false,
     disability_type: '',
+    family_size: '',
+    dependents_count: '',
+    household_type: '',
     language_pref: 'en',
     ...initialValues,
   })
@@ -29,6 +35,8 @@ export default function ProfileForm({ initialValues = {}, onSubmit, loading, err
       ...form,
       age: form.age ? parseInt(form.age) : null,
       income: form.income ? parseInt(form.income) : null,
+      family_size: form.family_size ? parseInt(form.family_size) : null,
+      dependents_count: form.dependents_count ? parseInt(form.dependents_count) : null,
     }
     onSubmit(payload)
   }
@@ -49,45 +57,65 @@ export default function ProfileForm({ initialValues = {}, onSubmit, loading, err
             className="form-input" placeholder="e.g. 35" />
         </div>
         <div>
-          <label className="form-label" htmlFor="profile-gender">Gender</label>
+          <label className="form-label" htmlFor="profile-gender">{t('profile.gender')}</label>
           <select id="profile-gender" name="gender" value={form.gender} onChange={handle} className="form-select">
             <option value="">Select gender</option>
             {GENDERS.map((g) => <option key={g} value={g}>{g}</option>)}
           </select>
         </div>
         <div>
-          <label className="form-label" htmlFor="profile-income">Annual Household Income (₹)</label>
+          <label className="form-label" htmlFor="profile-income">{t('profile.income')}</label>
           <input id="profile-income" name="income" type="number" min="0" value={form.income} onChange={handle}
             className="form-input" placeholder="e.g. 120000" />
         </div>
         <div>
-          <label className="form-label" htmlFor="profile-occupation">Occupation</label>
+          <label className="form-label" htmlFor="profile-occupation">{t('profile.occupation')}</label>
           <select id="profile-occupation" name="occupation" value={form.occupation} onChange={handle} className="form-select">
             <option value="">Select occupation</option>
             {OCCUPATIONS.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
         </div>
         <div>
-          <label className="form-label" htmlFor="profile-state">State of Residence</label>
+          <label className="form-label" htmlFor="profile-state">{t('profile.state')}</label>
           <select id="profile-state" name="state" value={form.state} onChange={handle} className="form-select">
             <option value="">Select state</option>
             {INDIAN_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
         </div>
         <div>
-          <label className="form-label" htmlFor="profile-category">Social Category</label>
+          <label className="form-label" htmlFor="profile-district">{t('profile.district')}</label>
+          <input id="profile-district" name="district" value={form.district || ''} onChange={handle}
+            className="form-input" maxLength={100} />
+        </div>
+        <div>
+          <label className="form-label" htmlFor="profile-category">{t('profile.category')}</label>
           <select id="profile-category" name="category" value={form.category} onChange={handle} className="form-select">
             <option value="">Select category</option>
             {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
         <div>
-          <label className="form-label" htmlFor="profile-lang">Preferred Language</label>
+          <label className="form-label" htmlFor="profile-lang">{t('profile.language')}</label>
           <select id="profile-lang" name="language_pref" value={form.language_pref} onChange={handle} className="form-select">
             <option value="en">English</option>
             <option value="hi">हिंदी</option>
             <option value="te">తెలుగు</option>
           </select>
+        </div>
+        <div>
+          <label className="form-label" htmlFor="profile-family-size">{t('profile.familySize')}</label>
+          <input id="profile-family-size" name="family_size" type="number" min="0" max="50"
+            value={form.family_size ?? ''} onChange={handle} className="form-input" />
+        </div>
+        <div>
+          <label className="form-label" htmlFor="profile-dependents">{t('profile.dependents')}</label>
+          <input id="profile-dependents" name="dependents_count" type="number" min="0" max="50"
+            value={form.dependents_count ?? ''} onChange={handle} className="form-input" />
+        </div>
+        <div>
+          <label className="form-label" htmlFor="profile-household-type">{t('profile.householdType')}</label>
+          <input id="profile-household-type" name="household_type" value={form.household_type || ''}
+            onChange={handle} maxLength={100} className="form-input" />
         </div>
       </div>
 
