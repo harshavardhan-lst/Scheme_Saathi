@@ -3,6 +3,7 @@ uvicorn[standard]
 sqlalchemy
 alembic
 psycopg[binary]
+pgvector
 python-jose[cryptography]
 passlib[bcrypt]
 python-dotenv
@@ -10,4 +11,5 @@ python-multipart
 pydantic[email]
 httpx
 google-generativeai
+pypdf
 numpy
