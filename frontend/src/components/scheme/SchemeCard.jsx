@@ -1,10 +1,13 @@
-import { MapPin, Calendar, ArrowRight, TrendingUp } from 'lucide-react'
+import { MapPin, Calendar, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import GovCard from '../ui/GovCard'
+import { useLanguage } from '../../context/LanguageContext'
 
-export default function SchemeCard({ scheme, score, explanation }) {
+export default function SchemeCard({ scheme, explanation }) {
+  const { t } = useLanguage()
   const deadline = scheme.deadline ? new Date(scheme.deadline) : null
   const isUrgent = deadline && (deadline - Date.now()) < 30 * 24 * 60 * 60 * 1000
+  const eligibilityStatus = scheme.status
 
   return (
     <GovCard interactive className="p-5 flex flex-col gap-3 animate-slide-up">
@@ -12,11 +15,10 @@ export default function SchemeCard({ scheme, score, explanation }) {
         <h3 className="font-semibold text-gov-text leading-snug line-clamp-2 text-sm">
           {scheme.scheme_name}
         </h3>
-        {score !== undefined && (
-          <div className="shrink-0 flex items-center gap-1 bg-blue-50 text-primary-700 text-xs font-bold px-2 py-1 rounded-card border border-blue-100">
-            <TrendingUp size={11} />
-            {Math.round(score * 100)}%
-          </div>
+        {eligibilityStatus && (
+          <span className="shrink-0 badge-blue">
+            {t(`eligibility.status.${eligibilityStatus}`)}
+          </span>
         )}
       </div>
 

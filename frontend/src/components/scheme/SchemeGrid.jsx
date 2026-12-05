@@ -20,7 +20,6 @@ export default function SchemeGrid({ schemes, loading, emptyMessage = 'No scheme
         <SchemeCard
           key={s.scheme_id || s.id}
           scheme={s}
-          score={s.score}
           explanation={s.explanation}
         />
       ))}
