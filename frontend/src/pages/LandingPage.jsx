@@ -1,13 +1,20 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ShieldCheck, Globe2, FileCheck, Search, Users } from 'lucide-react'
+import { ArrowRight, ShieldCheck, Globe2, FileCheck, Search, Users, Scale, MessageSquare } from 'lucide-react'
 import Logo from '../components/ui/Logo'
 import GovCard from '../components/ui/GovCard'
+import SafetyNotice from '../components/ui/SafetyNotice'
+import SourceCard from '../components/content/SourceCard'
+import { getRecentNotices } from '../services/content'
+import { useLanguage } from '../context/LanguageContext'
 
 const features = [
   { icon: Search, title: 'Smart Scheme Discovery', desc: 'Search and filter 100+ Central & State government welfare schemes instantly.' },
-  { icon: ShieldCheck, title: 'Verified Information', desc: 'All scheme details are sourced from official government datasets for accuracy.' },
+  { icon: ShieldCheck, title: 'Transparent Sources', desc: 'See source details and whether each item has been verified.' },
   { icon: Globe2, title: 'Multilingual Support', desc: 'Discover and understand schemes in English, Hindi, or Telugu.' },
   { icon: FileCheck, title: 'Document Checklist', desc: 'Know exactly which documents you need before applying.' },
+  { icon: Scale, title: 'Rights and Policies', desc: 'Explore sourced policy and rights information in plain language.' },
+  { icon: MessageSquare, title: 'Voice Assistant', desc: 'Ask questions by text or microphone and listen to explanations.' },
 ]
 
 const personas = [
@@ -20,6 +27,13 @@ const personas = [
 ]
 
 export default function LandingPage() {
+  const { t } = useLanguage()
+  const [notices, setNotices] = useState([])
+
+  useEffect(() => {
+    getRecentNotices().then((response) => setNotices(response.data)).catch(() => setNotices([]))
+  }, [])
+
   return (
     <div className="min-h-screen">
       <section className="bg-white border-b border-gov-border">
@@ -27,16 +41,15 @@ export default function LandingPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-primary-700 text-xs font-semibold mb-6">
               <ShieldCheck size={14} />
-              Official Government Scheme Portal
+              Multilingual Policy, Rights & Scheme Explainer
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gov-text leading-tight mb-6">
-              Discover Every Government Scheme
-              <span className="text-primary-600 block mt-1">You're Entitled To</span>
+              {t('home.hero.title')}
             </h1>
 
             <p className="text-gov-muted text-lg max-w-2xl mb-8 leading-relaxed">
-              SchemeSathi helps Indian citizens find Central and State welfare schemes — matched to your profile, explained in plain language, in your language.
+              Explain government schemes, notices, rights, and policies in English, Hindi, and Telugu, with source details and deterministic eligibility checks.
             </p>
 
             <div className="flex items-center gap-4 flex-wrap">
@@ -48,7 +61,8 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <p className="text-gov-muted text-sm mt-6">Free for all citizens • English, हिंदी, తెలుగు</p>
+            <p className="text-gov-muted text-sm mt-6">English • हिंदी • తెలుగు</p>
+            <div className="mt-5 max-w-2xl"><SafetyNotice /></div>
           </div>
         </div>
       </section>
@@ -56,7 +70,7 @@ export default function LandingPage() {
       <section className="bg-gov-bg py-4 border-b border-gov-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-center gap-2 text-sm text-gov-muted">
           <Users size={16} className="text-primary-600" />
-          <span>Trusted by citizens across India for transparent scheme discovery</span>
+          <span>Information is indicative. Confirm current rules with the issuing authority.</span>
         </div>
       </section>
 
@@ -78,7 +92,7 @@ export default function LandingPage() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 bg-white rounded-card border border-gov-border mx-4 sm:mx-6 mb-8">
         <h2 className="text-2xl font-bold text-gov-text text-center mb-10">How SchemeSathi Helps You</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((f) => (
             <GovCard key={f.title} className="p-6">
               <div className="w-11 h-11 rounded-card bg-blue-50 border border-blue-100 flex items-center justify-center mb-4">
@@ -89,6 +103,25 @@ export default function LandingPage() {
             </GovCard>
           ))}
         </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10" aria-labelledby="notices-heading">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="notices-heading" className="text-2xl font-bold text-gov-text">{t('home.notices')}</h2>
+            <p className="text-sm text-gov-muted">{t('home.rights')}</p>
+          </div>
+          <Link to="/search" className="text-sm font-semibold text-primary-700 underline">Browse all information</Link>
+        </div>
+        {notices.length > 0 ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {notices.map((notice) => <SourceCard key={notice.id} source={notice} />)}
+          </div>
+        ) : (
+          <GovCard className="p-4 text-sm text-gov-muted">
+            No notices have been added yet. Source records appear here after an authorized administrator uploads them.
+          </GovCard>
+        )}
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">

@@ -9,9 +9,13 @@ import SchemeCard from '../components/scheme/SchemeCard'
 import { getProfile } from '../services/profile'
 import { getRecommendations } from '../services/recommend'
 import { getSchemes } from '../services/schemes'
+import { getRecentNotices } from '../services/content'
+import { getChatHistory } from '../services/chat'
+import SourceCard from '../components/content/SourceCard'
+import SafetyNotice from '../components/ui/SafetyNotice'
 import {
   Star, MessageSquare, User, Search, ChevronRight,
-  Megaphone, MapPin, Clock, FileText, Sparkles, ArrowRight
+  MapPin, Clock, FileText, Sparkles, ArrowRight
 } from 'lucide-react'
 
 const quickActions = [
@@ -21,24 +25,19 @@ const quickActions = [
   { to: '/profile', icon: User, label: 'Update Profile', desc: 'Improve your eligibility matching accuracy', color: 'bg-purple-50 text-purple-600 border-purple-100' },
 ]
 
-const announcements = [
-  { id: 1, title: 'PM-KISAN 18th Installment Released', desc: 'Eligible farmers can check payment status on the official portal.', date: 'Jul 2026', tag: 'Central' },
-  { id: 2, title: 'National Scholarship Portal Open', desc: 'Applications for 2026-27 academic year are now being accepted.', date: 'Jun 2026', tag: 'Education' },
-  { id: 3, title: 'PM Vishwakarma Scheme Expanded', desc: 'Artisan and craftsperson registration extended to new categories.', date: 'May 2026', tag: 'Central' },
-]
-
-const recentActivity = [
-  { id: 1, action: 'Viewed scheme details', scheme: 'PM-KISAN', time: '2 hours ago', icon: FileText },
-  { id: 2, action: 'Asked AI Assistant', scheme: 'Farmer schemes in Telangana', time: '1 day ago', icon: MessageSquare },
-  { id: 3, action: 'Updated profile', scheme: 'Added occupation details', time: '3 days ago', icon: User },
-]
-
 export default function DashboardPage() {
   const { user } = useAuth()
   const [profile, setProfile] = useState(null)
   const [recommendations, setRecommendations] = useState([])
   const [stateSchemes, setStateSchemes] = useState([])
   const [loadingRecs, setLoadingRecs] = useState(true)
+  const [notices, setNotices] = useState([])
+  const [chatHistory, setChatHistory] = useState([])
+
+  useEffect(() => {
+    getRecentNotices().then((response) => setNotices(response.data)).catch(() => setNotices([]))
+    getChatHistory().then((response) => setChatHistory(response.data)).catch(() => setChatHistory([]))
+  }, [])
 
   useEffect(() => {
     getProfile().then((r) => setProfile(r.data)).catch(() => {})
@@ -63,6 +62,7 @@ export default function DashboardPage() {
 
   return (
     <PageWrapper>
+      <div className="mb-5"><SafetyNotice /></div>
       <div className="mb-8">
         <h1 className="text-2xl sm:text-3xl font-bold text-gov-text mb-2">
           Welcome, {firstName}
@@ -129,7 +129,6 @@ export default function DashboardPage() {
                 <SchemeCard
                   key={r.scheme_id}
                   scheme={{ ...r, scheme_id: r.scheme_id, scheme_name: r.scheme_name || r.name }}
-                  score={r.score}
                   explanation={r.explanation}
                 />
               ))}
@@ -145,8 +144,8 @@ export default function DashboardPage() {
 
         <section>
           <SectionHeader
-            title="Eligible Schemes"
-            description="Schemes you may qualify for"
+            title="Eligibility Matching"
+            description="Review deterministic matches and missing profile details"
             action={
               <Link to="/recommendations" className="text-sm text-primary-600 hover:text-primary-700 font-medium flex items-center gap-1">
                 Check eligibility <ArrowRight size={14} />
@@ -160,7 +159,7 @@ export default function DashboardPage() {
                   <Star size={16} className="text-gov-success" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-gov-text">Profile-based matching active</p>
+                  <p className="text-sm font-medium text-gov-text">Profile-based matching</p>
                   <p className="text-xs text-gov-muted">We analyze your details against scheme criteria</p>
                 </div>
               </div>
@@ -196,49 +195,32 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         <section className="lg:col-span-2">
-          <SectionHeader title="Government Announcements" description="Latest updates on welfare schemes" />
-          <div className="space-y-3">
-            {announcements.map((a) => (
-              <GovCard key={a.id} className="p-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-card bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
-                    <Megaphone size={18} className="text-primary-600" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <h3 className="font-medium text-gov-text text-sm">{a.title}</h3>
-                      <span className="badge-blue">{a.tag}</span>
-                    </div>
-                    <p className="text-xs text-gov-muted leading-relaxed">{a.desc}</p>
-                    <p className="text-[10px] text-gov-muted mt-2">{a.date}</p>
-                  </div>
-                </div>
-              </GovCard>
-            ))}
-          </div>
+          <SectionHeader title="Recent Government Notices" description="Source details and verification status are shown for each item" />
+          {notices.length > 0 ? (
+            <div className="space-y-3">{notices.map((notice) => <SourceCard key={notice.id} source={notice} />)}</div>
+          ) : (
+            <GovCard className="p-5 text-sm text-gov-muted">
+              No notices have been added. Only administrator-ingested source records appear here.
+            </GovCard>
+          )}
         </section>
 
         <section>
           <SectionHeader title="Recent Activity" description="Your recent actions" />
           <GovCard className="p-4">
             <div className="space-y-4">
-              {recentActivity.map((item) => {
-                const Icon = item.icon
-                return (
+              {chatHistory.slice(-3).reverse().map((item) => (
                   <div key={item.id} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-card bg-gov-bg border border-gov-border flex items-center justify-center shrink-0">
-                      <Icon size={14} className="text-gov-muted" />
+                      <MessageSquare size={14} className="text-gov-muted" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-gov-text">{item.action}</p>
-                      <p className="text-xs text-gov-muted truncate">{item.scheme}</p>
+                      <p className="text-sm text-gov-text">Asked the assistant</p>
+                      <p className="text-xs text-gov-muted truncate">{item.question}</p>
                     </div>
-                    <span className="text-[10px] text-gov-muted shrink-0 flex items-center gap-1">
-                      <Clock size={10} /> {item.time}
-                    </span>
                   </div>
-                )
-              })}
+              ))}
+              {chatHistory.length === 0 && <p className="text-sm text-gov-muted">No assistant conversations yet.</p>}
             </div>
           </GovCard>
         </section>
