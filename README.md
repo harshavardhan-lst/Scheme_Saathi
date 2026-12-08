@@ -78,6 +78,9 @@ SchemeSathi-AI/
 
 ### Backend
 
+
+Copy [`backend/.env.example`](backend/.env.example) to `backend/.env` and set your own database connection and credentials. Do not commit the resulting file.
+
 ```bash
 cd backend
 python -m venv venv
